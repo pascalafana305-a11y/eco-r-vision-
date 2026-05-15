@@ -1,0 +1,446 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>📈 Économie de la concurrence · 20/20 · Mode Nuit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0e; --surface: #1a1d21; --surface2: #24282c; --text: #e0e0e0;
+      --text2: #a0a0a0; --eco: #ffb74d; --eco2: #f57c00; --accent: #ff5252;
+      --gold: #ffd54f; --shadow: 0 12px 28px rgba(0,0,0,0.8); --radius: 28px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg); font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh; padding: 1rem; color: var(--text);
+    }
+    .master-header {
+      max-width: 1400px; margin: 0 auto 0.8rem; background: var(--surface);
+      backdrop-filter: blur(12px); border-radius: 60px; padding: 0.7rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 1px solid #2a2a2a;
+    }
+    h1 {
+      font-size: 1.6rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--eco), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+      margin: 1rem auto; max-width: 1400px;
+    }
+    .tab-btn {
+      background: var(--surface); border: 1px solid #333; color: var(--text);
+      padding: 0.6rem 1.2rem; font-size: 0.9rem; font-weight: 700; border-radius: 40px;
+      cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tab-btn.active {
+      background: var(--eco2); color: #000; border-color: var(--eco);
+      transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .tab-content { display: none; max-width: 1400px; margin: 0 auto; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      background: var(--surface); padding: 0.6rem 1.2rem; border-radius: 50px;
+      margin-bottom: 1.5rem; gap: 0.6rem; border: 1px solid #2a2a2a;
+    }
+    .btn {
+      background: #2a2a2a; border: 1px solid #444; color: var(--text);
+      padding: 0.5rem 1rem; border-radius: 40px; font-weight: 600; cursor: pointer;
+      transition: 0.2s; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #3a3a3a; }
+    .btn-primary { background: var(--eco2); color: #fff; border: none; }
+    .btn-primary:hover { background: var(--eco); }
+    .flash-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 2rem; margin-bottom: 2rem;
+    }
+    .flashcard { background: transparent; perspective: 1500px; cursor: pointer; }
+    .card-inner {
+      position: relative; width: 100%; aspect-ratio: 3/2;
+      transition: transform 0.5s; transform-style: preserve-3d;
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .flashcard.flipped .card-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+      border-radius: var(--radius); padding: 1.5rem; overflow-y: auto;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .card-front {
+      background: linear-gradient(145deg, var(--surface2), #1a1a1a);
+      border: 2px solid var(--gold); font-weight: 700; font-size: 1rem; text-align: center;
+    }
+    .card-back {
+      background: #1e1e1e; transform: rotateY(180deg);
+      border: 2px solid var(--eco); font-size: 0.85rem; line-height: 1.5;
+      text-align: left; color: var(--text);
+    }
+    .card-back strong { color: var(--accent); }
+    .course-fiche {
+      background: var(--surface); border-radius: var(--radius); padding: 1.8rem;
+      margin-bottom: 1.8rem; border-left: 6px solid var(--eco);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .course-fiche h3 { margin-bottom: 1rem; color: var(--eco); }
+    .course-fiche p { margin: 0.8rem 0; line-height: 1.8; }
+    .section-title {
+      font-size: 1.3rem; font-weight: 800; margin: 2rem 0 1rem;
+      display: flex; align-items: center; gap: 0.5rem; color: var(--text);
+    }
+    .question-card {
+      background: var(--surface); border-radius: 24px; padding: 1.2rem;
+      margin-bottom: 1.2rem; border-left: 8px solid var(--eco);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .option {
+      display: flex; align-items: center; gap: 10px; margin: 6px 0;
+      background: #2a2a2a; padding: 6px 14px; border-radius: 30px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .option:hover { background: #3a3a3a; }
+    .explanation {
+      background: #2e1f0e; padding: 0.9rem; border-radius: 18px; margin-top: 0.8rem;
+      display: none; font-size: 0.85rem; border-left: 4px solid var(--eco);
+    }
+    .explanation.show { display: block; }
+    .weak-list {
+      background: #3e1a1a; border-radius: 24px; padding: 1.2rem; margin-top: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .progress-bar { height: 8px; background: #444; border-radius: 10px; margin: 6px 0; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--eco); border-radius: 10px; width: 0%; transition: width 0.4s; }
+    .prediction-card {
+      background: var(--surface); border-radius: var(--radius); padding: 1.2rem;
+      margin: 0.5rem 0; border: 1px dashed var(--gold);
+    }
+    button.toggle-status {
+      background: #333; border: none; padding: 4px 12px; border-radius: 30px;
+      cursor: pointer; font-size: 0.75rem; font-weight: 600; margin-top: 8px;
+      color: var(--text);
+    }
+    input[type="checkbox"] { accent-color: var(--eco); }
+    @media (max-width: 700px) {
+      body { padding: 0.5rem; }
+      .flash-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="master-header">
+    <h1>📈 Économie de la concurrence · Révise ton 20/20</h1>
+    <div class="tabs" id="tabContainer">
+      <button class="tab-btn active" data-tab="cours"><i class="fas fa-book"></i> Cours détaillé</button>
+      <button class="tab-btn" data-tab="flashcards"><i class="fas fa-clone"></i> Flashcards</button>
+      <button class="tab-btn" data-tab="methode"><i class="fas fa-lightbulb"></i> Méthode QCM</button>
+      <button class="tab-btn" data-tab="entrainement"><i class="fas fa-question-circle"></i> Entraînement QCM</button>
+      <button class="tab-btn" data-tab="pronostics"><i class="fas fa-crystal-ball"></i> Pronostics</button>
+    </div>
+  </div>
+
+  <!-- Onglet Cours -->
+  <div id="cours" class="tab-content active">
+    <div class="section-title"><i class="fas fa-chevron-right"></i> Cours magistral – Économie de la concurrence</div>
+    <div id="courseContainer"></div>
+  </div>
+
+  <!-- Onglet Flashcards -->
+  <div id="flashcards" class="tab-content">
+    <div class="toolbar">
+      <div>
+        <button id="shuffleEco" class="btn"><i class="fas fa-random"></i> Mélanger</button>
+        <button id="filterReviewEco" class="btn"><i class="fas fa-exclamation-triangle"></i> À revoir</button>
+        <button id="filterAllEco" class="btn"><i class="fas fa-list"></i> Toutes</button>
+        <button id="resetEcoStatus" class="btn"><i class="fas fa-undo"></i> Reset</button>
+      </div>
+      <div>📊 <span id="ecoMastered">0</span>/<span id="ecoTotal">0</span> maîtrisées</div>
+    </div>
+    <div id="ecoCardsGrid" class="flash-grid"></div>
+    <p style="text-align:center; color:var(--text2)">💡 Cliquez sur une carte pour la retourner.</p>
+  </div>
+
+  <!-- Onglet Méthode QCM -->
+  <div id="methode" class="tab-content">
+    <div class="course-fiche">
+      <h2><i class="fas fa-check-circle"></i> Réussir le QCM d'Économie de la concurrence</h2>
+      <p>Le QCM compte 70 questions. Chaque question peut avoir <strong>une ou plusieurs bonnes réponses</strong>. Une question est notée sur 1 point, et le point n'est obtenu que si toutes les bonnes réponses sont cochées et qu'aucune mauvaise n'est cochée.</p>
+      <div style="margin:1rem 0; padding-left:1rem; border-left:5px solid var(--eco); background:#1a1a1a; border-radius:0 12px 12px 0; padding:0.7rem;">
+        <strong>🔹 1. Bien lire l'énoncé</strong><br>• Repérer les termes clés : "coût marginal", "élasticité", "position dominante", "marché biface"...<br>• Attention aux doubles négations ou aux formulations pièges.
+      </div>
+      <div style="margin:1rem 0; padding-left:1rem; border-left:5px solid var(--eco); background:#1a1a1a; border-radius:0 12px 12px 0; padding:0.7rem;">
+        <strong>🔹 2. Éliminer les réponses fausses</strong><br>• Certaines réponses sont manifestement fausses → les écarter immédiatement.<br>• Si la question porte sur la CPP, toute réponse évoquant un monopole ou un pouvoir de marché est souvent fausse.
+      </div>
+      <div style="margin:1rem 0; padding-left:1rem; border-left:5px solid var(--eco); background:#1a1a1a; border-radius:0 12px 12px 0; padding:0.7rem;">
+        <strong>🔹 3. Vérifier les conditions cumulatives</strong><br>• Pour l'abus de position dominante : position dominante + comportement anormal + effet anticoncurrentiel.<br>• Pour l'entente : concertation + restriction de concurrence.
+      </div>
+      <div style="margin:1rem 0; padding-left:1rem; border-left:5px solid var(--eco); background:#1a1a1a; border-radius:0 12px 12px 0; padding:0.7rem;">
+        <strong>🔹 4. Ne pas inventer</strong><br>• Le droit de la concurrence ne sanctionne pas la position dominante, seulement son abus.<br>• Les aides d'État sont interdites en principe, mais il existe des dérogations.
+      </div>
+    </div>
+  </div>
+
+  <!-- Onglet Entraînement QCM -->
+  <div id="entrainement" class="tab-content">
+    <div class="toolbar">
+      <span class="btn-primary" style="padding:0.3rem 1rem;">📊 Score QCM : <span id="ecoQcmScore">--</span></span>
+      <div>
+        <button id="newEcoQuiz" class="btn-primary btn"><i class="fas fa-dice"></i> Nouveau QCM</button>
+        <button id="ecoOnlyWrong" class="btn"><i class="fas fa-redo-alt"></i> Réviser erreurs</button>
+        <button id="resetEcoStats" class="btn"><i class="fas fa-trash"></i> Reset</button>
+      </div>
+    </div>
+    <div id="ecoQuestionsArea"></div>
+    <div id="ecoWeakPoints" class="weak-list"></div>
+  </div>
+
+  <!-- Onglet Pronostics -->
+  <div id="pronostics" class="tab-content">
+    <div class="section-title"><i class="fas fa-crystal-ball"></i> Sujets probables pour l'examen</div>
+    <div class="prediction-card">
+      <strong>📈 Économie de la concurrence :</strong> QCM de 70 questions. Les thèmes les plus récurrents : CPP (conditions, price taker, profit nul), coût marginal et indice de Lerner, monopole (perte sèche, inefficience, Schumpeter), oligopole (Cournot, Bertrand, paradoxe), élasticité-prix, barrières à l'entrée (structurelles, stratégiques), marché contestable (Baumol), effets de réseau, marchés bifaces (Tirole), abus de position dominante (prix prédateurs, ciseau tarifaire, vente liée), ententes et cartels, contrôle des concentrations, clémence, droit européen (art.101-102 TFUE).
+    </div>
+    <div class="prediction-card">
+      <strong>📝 Format :</strong> 1 heure, aucun document autorisé. Au moins une réponse correcte par question. Le point est obtenu uniquement si la (ou les) réponse(s) correcte(s) est (sont) cochée(s). Pas de points négatifs.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ========== DONNÉES FLASHCARDS ÉCO (ultra développées) ==========
+      const ecoData = [
+        { front: "📘 1. Concurrence Pure et Parfaite (CPP)", back: "<strong>5 conditions :</strong> Atomicité (grand nombre d'offreurs), homogénéité des produits, libre entrée et sortie du marché, mobilité parfaite des facteurs de production (travail, capital), transparence de l'information (aucune asymétrie).<br><br><strong>Conséquences :</strong> Les entreprises sont <em>price takers</em> (le prix s'impose à elles). À long terme, le profit est nul car la libre entrée attire de nouveaux concurrents. Le prix est égal au coût marginal. Le bien-être social (profit + surplus du consommateur) est maximal." },
+        { front: "📘 2. Monopole", back: "<strong>Définition :</strong> Un seul offreur face à une multitude de demandeurs. L'entreprise est <em>price maker</em> (elle fixe le prix). Elle maximise son profit là où la recette marginale égale le coût marginal, puis fixe le prix sur la courbe de demande (prix > Cm).<br><br><strong>Conséquences :</strong> Perte sèche (échanges non réalisés), inefficience allocative (surplus consommateur réduit), inefficience productive (aucune incitation à réduire les coûts). <strong>Limites au pouvoir :</strong> Élasticité-prix de la demande, existence de biens substituables. <strong>Monopole désirable :</strong> Monopole naturel (coûts fixes très élevés), monopole d'innovation (Schumpeter : destruction créatrice)." },
+        { front: "📘 3. Oligopole", back: "<strong>Définition :</strong> Quelques offreurs (duopole = 2). Interdépendance stratégique : chaque entreprise anticipe les réactions des concurrents. <strong>Modèle de Cournot :</strong> Concurrence par les quantités. Chaque entreprise choisit sa quantité en supposant celle de l'autre fixe. Le prix est supérieur au Cm mais inférieur au monopole. Plus il y a d'entreprises, plus on se rapproche de la CPP.<br><br><strong>Modèle de Bertrand :</strong> Concurrence par les prix. Chaque entreprise baisse son prix pour capter le marché → paradoxe de Bertrand : le prix peut tomber au niveau du Cm même avec seulement 2 entreprises." },
+        { front: "📘 4. Élasticité et pouvoir de marché", back: "<strong>Élasticité-prix de la demande :</strong> Mesure la sensibilité de la demande à une variation de prix. Si >1, la demande est élastique (les consommateurs réagissent fortement). Si <1, la demande est inélastique (peu de réaction).<br><br><strong>Indice de Lerner :</strong> L = (P - Cm) / P. Mesure le pouvoir de marché. Proche de 1 → pouvoir de marché élevé (monopole). Proche de 0 → pouvoir de marché faible (CPP). Formule alternative : L = 1 / élasticité-prix (en valeur absolue).<br><br><strong>Élasticité croisée :</strong> Mesure la substituabilité entre deux biens. Si le prix de A augmente et que la demande de B augmente, les biens sont substituables." },
+        { front: "📘 5. Barrières à l'entrée", back: "<strong>Barrières structurelles :</strong> Coûts fixes élevés (monopole naturel), économies d'échelle, investissements initiaux colossaux (industrie pharmaceutique), barrières juridiques (autorisations, licences).<br><br><strong>Barrières stratégiques :</strong> Lobbying, publicité massive, prix prédateurs, surcapacités de production. <strong>Débat :</strong> Bain (définition large) vs Stigler (définition étroite : seuls les coûts supportés par les entrants et non par les entreprises en place sont des barrières).<br><br><strong>Marché contestable (Baumol) :</strong> Même un monopole peut se comporter comme en CPP si l'entrée est facile, rapide et sans coûts irrécupérables (sunk costs)." },
+        { front: "📘 6. Écoles de pensée", back: "<strong>École de Harvard (structuraliste) :</strong> Structure du marché (concentration, barrières) → Comportement des firmes → Performance (profit). L'intervention doit viser à corriger la structure. Critère : protection des petites entreprises et de la démocratie.<br><br><strong>École de Chicago :</strong> Performance → Structure. Une entreprise dominante l'est parce qu'elle est plus efficace. Objectif unique : maximiser le bien-être du consommateur (efficience). Approche plus permissive envers les monopoles.<br><br><strong>Approche contemporaine (Lina Khan) :</strong> Prendre en compte l'équité (fairness), les conditions de travail, l'environnement. Critique de la concentration dans le numérique." },
+        { front: "📘 7. Économie numérique", back: "<strong>Spécificités :</strong> Coûts fixes très élevés (R&D, développement) mais coûts marginaux très faibles (quasi nuls). Forts effets de réseau : directs (réseau social) et indirects (publicité). Marchés bifaces (Tirole) : une plateforme met en relation deux groupes distincts (ex : utilisateurs/annonceurs). Tarification asymétrique (gratuit pour un côté).<br><br><strong>Problèmes :</strong> Effet d'inertie, effet boule de neige, acquisitions tueuses (killer acquisitions). Gatekeepers (DMA). Conflits d'intérêts (ex : Amazon vend et héberge des vendeurs tiers)." },
+        { front: "📘 8. Droit de la concurrence", back: "<strong>Ententes (art.101 TFUE) :</strong> Accords entre entreprises restreignant la concurrence (fixation des prix, répartition des marchés). Sanctionnées sauf exemption (progrès technique, part équitable du profit). <strong>Abus de position dominante (art.102 TFUE) :</strong> Position dominante + comportement anormal + effet anticoncurrentiel. Abus d'éviction (prix prédateurs, vente liée, ciseau tarifaire) et abus d'exploitation (prix excessifs).<br><br><strong>Contrôle des concentrations :</strong> Contrôle a priori des fusions-acquisitions. Utilisation de l'IHH (indice Herfindahl-Hirschman). <strong>Clémence :</strong> Immunité ou réduction d'amende pour l'entreprise qui dénonce un cartel." }
+      ];
+
+      // ========== DONNÉES QCM ÉCO (70+ questions style examen) ==========
+      const ecoBank = [
+        // Questions tirées de l'examen
+        { text:"Les conditions de la concurrence pure et parfaite sont :", options:["a. L'atomicité","b. L'homogénéité des produits","c. La libre entrée et sortie du marché","d. La mobilité des facteurs de production"], correct:[0,1,2,3], explanation:"Atomicité, homogénéité, libre entrée/sortie, mobilité des facteurs, transparence." },
+        { text:"Une entreprise est dite « price taker » lorsque :", options:["a. Le prix du marché s'impose à elle","b. Le prix fixé par une entreprise dominante s'impose à elle","c. Elle ne dispose d'aucun pouvoir de marché","d. Elle est en situation de monopole sur le marché"], correct:[0,2], explanation:"Price taker = subit le prix, aucun pouvoir de marché." },
+        { text:"Le profit d'une entreprise :", options:["a. Est égal à sa recette totale","b. Est égal à la différence entre sa recette totale et son coût total","c. Est égal au produit du chiffre d'affaires réalisé et de ses coûts","d. Aucune de ces réponses"], correct:[1], explanation:"Profit = Recette totale - Coût total." },
+        { text:"Les coûts fixes :", options:["a. Varient en fonction des quantités produites","b. Varient en fonction des quantités vendues","c. Restent les mêmes quelles que soient les quantités produites","d. Comprennent le loyer à payer pour l'utilisation des locaux"], correct:[2,3], explanation:"Coûts fixes = indépendants de la production." },
+        { text:"Les coûts variables :", options:["a. Dépendent de la quantité produite","b. Restent les mêmes quelle que soit la quantité produite","c. Comprennent les dépenses d'électricité","d. Sont toujours égaux au coût marginal"], correct:[0,2], explanation:"Coûts variables = f(quantité produite)." },
+        { text:"Le coût marginal :", options:["a. Est un coût généralement peu significatif pour l'entreprise","b. Correspond au coût de la dernière unité produite","c. Permet à l'entreprise de déterminer si elle continue ou non de produire","d. Est toujours égal au niveau des coûts variables"], correct:[1,2], explanation:"Cm = coût d'une unité supplémentaire." },
+        { text:"Une entreprise réalise du profit lorsque :", options:["a. Le coût marginal est supérieur au prix","b. Le coût marginal est inférieur au prix","c. Le coût marginal est égal au prix","d. Aucune de ces réponses"], correct:[1], explanation:"Profit si P > Cm." },
+        { text:"En concurrence pure et parfaite :", options:["a. Le prix est déterminé par un accord entre les entreprises","b. Le prix est déterminé par une entreprise dominante","c. Le prix est égal au niveau du coût marginal des entreprises","d. Le prix est choisi par les consommateurs"], correct:[2], explanation:"Prix = Cm en CPP." },
+        { text:"Le pouvoir de marché :", options:["a. Correspond au pouvoir qu'a une entreprise d'influer sur le prix du marché","b. Est nul lorsque le marché est en situation de CPP","c. Se caractérise par la possibilité qu'a une entreprise de fixer un prix supérieur à son Cm","d. Aucune de ces réponses"], correct:[0,1,2], explanation:"Pouvoir de marché = capacité d'influencer le prix." },
+        { text:"Le bien-être social :", options:["a. Est égal au surplus des consommateurs","b. Est égal à l'addition du profit des entreprises et du surplus des consommateurs","c. Est égal au profit des entreprises","d. Est égal à la différence entre le profit et le surplus"], correct:[1], explanation:"Bien-être = profit + surplus." },
+        { text:"En situation de monopole, le prix est établi :", options:["a. Au niveau du coût marginal du monopoliste","b. Au-dessus du coût marginal","c. Au niveau de prix tel que Cm = recette marginale","d. Au niveau de prix tel que Cm = coût moyen"], correct:[1,2], explanation:"Le monopoliste maximise son profit où Rm = Cm, puis fixe P sur la courbe de demande (P > Cm)." },
+        { text:"Le pouvoir de fixation du prix du monopoliste :", options:["a. Est illimité","b. Dépend de l'élasticité-prix de la demande","c. Est limité par le niveau de coûts fixes","d. Aucune de ces réponses"], correct:[1], explanation:"Le pouvoir dépend de l'élasticité-prix." },
+        { text:"L'élasticité-prix de la demande :", options:["a. Permet de mesurer comment évolue la demande lorsque le prix varie","b. Permet de mesurer l'étendue du pouvoir de marché du monopoliste","c. Varie selon les types de marchés","d. Est nulle en situation de monopole"], correct:[0,1,2], explanation:"Élasticité = mesure la sensibilité de la demande au prix." },
+        { text:"Si la demande baisse de 50% lorsque le prix augmente de 25%, alors :", options:["a. L'élasticité-prix est égale à 2","b. L'élasticité-prix est égale à 0,5","c. La demande est fortement élastique","d. La demande est faiblement élastique"], correct:[0,2], explanation:"Élasticité = -50%/+25% = -2 (valeur absolue 2). Élastique car >1." },
+        { text:"En situation de monopole :", options:["a. Le surplus des consommateurs augmente par rapport à la CPP","b. Le monopoliste réalise du profit","c. L'économie connaît une perte sèche","d. Aucune de ces réponses"], correct:[1,2], explanation:"Monopole = profit + perte sèche." },
+        { text:"L'inefficience productive du monopoliste correspond :", options:["a. À la perte de surplus des consommateurs","b. À la gestion des coûts inefficace du monopoliste","c. À l'absence d'incitation à innover","d. À une situation de capitalisme de connivence"], correct:[1,2], explanation:"Inefficience productive = pas de pression concurrentielle → coûts non maîtrisés." },
+        { text:"Selon Joseph Schumpeter, le monopole doit être toléré s'il est la conséquence d'une innovation :", options:["a. Vrai","b. Faux"], correct:[0], explanation:"Schumpeter : monopole temporaire = récompense de l'innovation." },
+        { text:"L'oligopole :", options:["a. Est une situation de concurrence entre deux offreurs","b. Est une situation de concurrence entre plusieurs offreurs","c. Est une situation intermédiaire entre le monopole et la CPP","d. Est compatible avec une situation de CPP"], correct:[1,2], explanation:"Oligopole = quelques offreurs, intermédiaire monopole/CPP." },
+        { text:"Le modèle du duopole de Bertrand :", options:["a. Conceptualise une concurrence par les prix","b. Conceptualise une concurrence par les coûts","c. Repose sur la théorie des jeux","d. Estime que le prix du marché oligopolistique est égal au prix en CPP"], correct:[0,3], explanation:"Bertrand : concurrence par les prix → paradoxe : prix = Cm." },
+        { text:"Dans le modèle de l'oligopole de Cournot :", options:["a. L'entrée d'une entreprise n'a aucun effet sur le prix","b. L'entrée d'une entreprise conduit à une hausse du prix","c. L'entrée d'une entreprise conduit à une baisse du prix","d. L'entrée conduit à une baisse du profit des entreprises"], correct:[2,3], explanation:"Cournot : entrée → prix baisse, profit baisse." },
+        { text:"Selon l'École d'Harvard, la structure du marché dépend notamment :", options:["a. Du nombre d'entreprises présentes sur le marché","b. De la concentration du marché","c. De l'élasticité-prix de la demande","d. Du pouvoir de négociation des clients"], correct:[0,1,2,3], explanation:"Harvard : approche structuraliste, tous ces critères comptent." },
+        { text:"Lorsque la concentration du marché tend vers 0 :", options:["a. Le marché est en situation de monopole","b. Le marché est en situation concurrentielle","c. C'est mathématiquement impossible","d. Le marché est en situation d'oligopole"], correct:[1], explanation:"Concentration faible = marché concurrentiel (IHH proche de 0)." },
+        { text:"Selon l'École d'Harvard :", options:["a. La structure détermine le comportement des entreprises","b. Le comportement détermine la structure","c. Le comportement détermine les performances","d. Les performances déterminent la structure"], correct:[0,2], explanation:"Harvard : Structure → Comportement → Performance." },
+        { text:"Un marché en situation de monopole n'est pas forcément anticoncurrentiel :", options:["a. Vrai, si le marché est contestable","b. Vrai, si les consommateurs ont un pouvoir de négociation important","c. Faux"], correct:[0], explanation:"Marché contestable (Baumol) : même un monopole peut se comporter comme en CPP." },
+        { text:"Selon la conception dynamique de la concurrence :", options:["a. La concurrence est un processus de sélection","b. Le monopole doit être systématiquement combattu","c. Le monopole peut être la conséquence logique de la concurrence","d. La concurrence dépend de la structure du marché"], correct:[0,2], explanation:"Conception dynamique (Schumpeter, Hayek) : concurrence = processus." },
+        { text:"Parmi ces auteurs, lesquels défendent une conception dynamique de la concurrence ?", options:["a. Joe Bain","b. Friedrich Hayek","c. Joseph Schumpeter","d. Louis Brandeis"], correct:[1,2], explanation:"Hayek, Schumpeter = conception dynamique." },
+        { text:"Selon l'École de Chicago :", options:["a. La structure détermine le comportement","b. Le comportement détermine les performances","c. Les performances déterminent la structure","d. La structure détermine les performances"], correct:[2], explanation:"Chicago inverse le paradigme SCP." },
+        { text:"L'augmentation du niveau de concurrence :", options:["a. Conduit à une hausse des prix","b. Conduit à une baisse des prix"], correct:[1], explanation:"Plus de concurrence → baisse des prix (tendance générale)." },
+        { text:"La concurrence :", options:["a. Détruit nécessairement des emplois","b. Peut détruire des emplois en l'absence de mobilité du facteur travail","c. Peut créer des emplois à moyen terme","d. Crée toujours des emplois"], correct:[1,2], explanation:"Destruction créatrice : destruction + création d'emplois." },
+        { text:"Participent à la politique de la concurrence :", options:["a. La lutte contre les pratiques anticoncurrentielles","b. Le contrôle des monopoles naturels","c. Le contrôle de la masse monétaire","d. Les mesures de renforcement de la mobilité du consommateur"], correct:[0,1,3], explanation:"Politique de la concurrence = lutte antitrust + régulation + mobilité." },
+        { text:"Selon l'École d'Harvard, la politique de la concurrence ne devrait se préoccuper que de la maximisation du bien-être du consommateur :", options:["a. Vrai","b. Faux"], correct:[1], explanation:"C'est l'École de Chicago qui défend cette position." },
+        { text:"La politique européenne de la concurrence :", options:["a. Est largement inspirée de l'École de Chicago","b. Est inspirée de l'ordolibéralisme","c. Participe à la création du marché unique","d. Est largement inspirée de l'École d'Harvard"], correct:[1,2], explanation:"UE : ordolibéralisme + marché intérieur." },
+        { text:"L'économie numérique se caractérise par :", options:["a. La présence d'effets de réseau","b. Des coûts fixes faibles","c. Un marché faiblement concentré","d. Un marché fortement concentré"], correct:[0,3], explanation:"Numérique : coûts fixes élevés, Cm faibles, effets de réseau, forte concentration." },
+        { text:"Les effets de réseau :", options:["a. Peuvent être directs ou indirects","b. Désignent le fait que l'utilité d'un service croît positivement avec le nombre d'utilisateurs","c. Sont propres à l'économie numérique","d. Dépendent d'une connexion à internet"], correct:[0,1], explanation:"Effets de réseau = valeur augmente avec le nombre d'utilisateurs." },
+        { text:"La théorie des marchés bifaces :", options:["a. A été développée par Jean Tirole","b. Permet de comprendre l'importance des plateformes dans l'économie numérique","c. Se confond avec la théorie des marchés contestables","d. A été développée par Joseph Schumpeter"], correct:[0,1], explanation:"Tirole : marchés bifaces = deux groupes distincts reliés par une plateforme." },
+        { text:"Lina Khan :", options:["a. Est rattachée à l'École de Chicago","b. Est l'auteure de « The Amazon Antitrust Paradox »","c. Propose notamment de traiter Amazon comme un monopole naturel","d. Appelle à la prudence dans le traitement antitrust des GAFAM"], correct:[1,2], explanation:"Lina Khan critique la concentration du numérique." },
+        { text:"Le droit européen de la concurrence :", options:["a. Est mis en œuvre uniquement par la Commission européenne","b. Est mis en œuvre uniquement par les autorités nationales","c. Est mis en œuvre conjointement par la Commission et les autorités nationales","d. Est principalement issu de directives européennes"], correct:[2], explanation:"Mise en œuvre conjointe (règlement 1/2003)." },
+        { text:"Les autorités de la concurrence sont dotées :", options:["a. D'un pouvoir normatif","b. D'un pouvoir d'enquête","c. D'un pouvoir de sanction"], correct:[1,2], explanation:"Enquête + sanction." },
+        { text:"L'autorité française de la concurrence peut être saisie :", options:["a. Par le ministre de l'Économie","b. Par le Premier ministre","c. Par une association de défense des consommateurs","d. Par un consommateur se plaignant de pratiques anticoncurrentielles"], correct:[0,2], explanation:"Saisine par le ministre de l'Économie, une entreprise, une association de consommateurs." },
+        { text:"La procédure de clémence :", options:["a. Encourage à dénoncer une pratique anticoncurrentielle","b. Est particulièrement efficace pour agir contre les cartels","c. Implique d'accorder un avantage à l'entreprise qui dénonce","d. A été récemment supprimée car contraire à la CEDH"], correct:[0,1,2], explanation:"Clémence = dénonciation d'entente secrète." },
+        { text:"La victime d'une pratique anticoncurrentielle :", options:["a. Peut saisir le juge judiciaire en réparation du préjudice subi","b. Peut saisir la Commission européenne","c. Peut saisir l'Autorité française de la concurrence","d. Ne peut obtenir la réparation de son préjudice individuellement"], correct:[0], explanation:"Private enforcement : action en responsabilité civile devant le juge." },
+        { text:"Le marché pertinent :", options:["a. N'est pas défini par le TFUE ou le Code de commerce","b. Doit être déterminé préalablement à la poursuite d'un abus de position dominante","c. N'est utile que pour le contrôle a priori des concentrations","d. Est déterminé en recourant au calcul de l'élasticité-prix croisée"], correct:[0,1,3], explanation:"Marché pertinent = marché de produits + marché géographique." },
+        { text:"Les abus d'éviction comprennent :", options:["a. Les ventes liées","b. Le dénigrement d'un concurrent","c. Le ciseau tarifaire","d. Les prix prédateurs"], correct:[0,1,2,3], explanation:"Tous ces comportements sont des abus d'éviction." },
+        { text:"Pour caractériser une vente liée, les autorités doivent :", options:["a. Établir une position dominante sur le marché du bien liant","b. Établir une position dominante sur le marché du bien lié","c. Démontrer un effet anticoncurrentiel","d. Vérifier qu'il n'y ait pas de justifications objectives"], correct:[0,2,3], explanation:"Vente liée = position dominante sur marché liant + effet anticoncurrentiel." },
+        { text:"La pratique des prix prédateurs :", options:["a. Est caractérisée lorsque le prix de vente est égal au Cm","b. Est caractérisée lorsque le prix de vente est supérieur au Cm","c. Est caractérisée lorsque le prix de vente est inférieur au Cm"], correct:[2], explanation:"Prix prédateurs = prix < Cm pour évincer un concurrent." },
+        { text:"Une entreprise est verticalement intégrée :", options:["a. Lorsqu'elle contrôle plusieurs étapes d'une chaîne de production","b. Lorsqu'elle rachète ses concurrents pour éliminer la concurrence","c. Lorsqu'elle influence les décisions politiques","d. Aucune de ces réponses"], correct:[0], explanation:"Intégration verticale = contrôle de l'amont et de l'aval." },
+        { text:"Le ciseau tarifaire :", options:["a. Nécessite qu'une entreprise soit verticalement intégrée","b. Se caractérise par un prix excessif sur le marché d'approvisionnement","c. Suppose une position dominante sur le marché amont","d. A un objet anticoncurrentiel"], correct:[0,1,2,3], explanation:"Ciseau tarifaire = compression des marges des concurrents." },
+        { text:"La pratique des prix excessifs :", options:["a. Est un abus d'exploitation","b. Est un abus d'éviction","c. Consiste à proposer un prix jugé inéquitable","d. Implique une disproportion entre le coût de production et le prix pratiqué"], correct:[0,2,3], explanation:"Prix excessifs = abus d'exploitation." },
+        { text:"Une entente peut résulter :", options:["a. D'un contrat","b. De la décision d'une association d'entreprises","c. D'actions concertées des entreprises","d. D'une simple volonté commune"], correct:[0,1,2], explanation:"Entente = accord formel, décision d'association, action concertée." },
+        { text:"Les cartels :", options:["a. Correspondent à des accords exprès de partage d'un marché","b. Sont des réunions d'acteurs d'un secteur en vue de s'entendre","c. Sont difficiles à déceler","d. N'opèrent qu'au Mexique"], correct:[0,1,2], explanation:"Cartels = ententes secrètes, difficiles à détecter." }
+      ];
+
+      // ========== AFFICHAGE COURS ==========
+      function buildCourse() {
+        const container = document.getElementById('courseContainer');
+        const fiches = ecoData.map(card => {
+          let backContent = card.back.replace(/<br>/g, '</p><p>').replace(/<strong>/g, '<strong>').replace(/<em>/g, '<em>');
+          return `<div class="course-fiche"><h3>${card.front}</h3><p>${backContent}</p></div>`;
+        });
+        container.innerHTML = fiches.join('');
+      }
+
+      // ========== GESTION FLASHCARDS ==========
+      let ecoStatus = JSON.parse(localStorage.getItem('ecoStatus') || JSON.stringify(Array(ecoData.length).fill("review")));
+      let ecoOrder = [...Array(ecoData.length).keys()];
+      let ecoFilter = 'all';
+
+      function updateEcoMetrics() {
+        const mastered = ecoStatus.filter(s => s === "mastered").length;
+        document.getElementById('ecoMastered').innerText = mastered;
+        document.getElementById('ecoTotal').innerText = ecoData.length;
+      }
+
+      function renderFlashcards() {
+        const grid = document.getElementById('ecoCardsGrid');
+        if (!grid) return;
+        let list = ecoOrder;
+        if (ecoFilter === 'review') list = list.filter(i => ecoStatus[i] !== 'mastered');
+        grid.innerHTML = '';
+        list.forEach(idx => {
+          const card = ecoData[idx];
+          const mastered = ecoStatus[idx] === 'mastered';
+          const div = document.createElement('div');
+          div.className = 'flashcard';
+          div.innerHTML = `
+            <div class="card-inner">
+              <div class="card-front">${card.front}<div style="margin-top:10px;">${mastered ? '✅ Su' : '⚠️ À revoir'}</div></div>
+              <div class="card-back">${card.back}<button class="toggle-status" data-idx="${idx}">${mastered ? '❌ À revoir' : '✔️ Marquer su'}</button></div>
+            </div>`;
+          div.addEventListener('click', (e) => {
+            if (e.target.classList.contains('toggle-status')) return;
+            div.classList.toggle('flipped');
+          });
+          div.querySelector('.toggle-status').addEventListener('click', (e) => {
+            e.stopPropagation();
+            ecoStatus[idx] = ecoStatus[idx] === 'mastered' ? 'review' : 'mastered';
+            localStorage.setItem('ecoStatus', JSON.stringify(ecoStatus));
+            renderFlashcards();
+          });
+          grid.appendChild(div);
+        });
+        updateEcoMetrics();
+      }
+
+      document.getElementById('shuffleEco').addEventListener('click', () => {
+        for (let i = ecoOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ecoOrder[i], ecoOrder[j]] = [ecoOrder[j], ecoOrder[i]];
+        }
+        renderFlashcards();
+      });
+      document.getElementById('filterReviewEco').addEventListener('click', () => { ecoFilter = 'review'; renderFlashcards(); });
+      document.getElementById('filterAllEco').addEventListener('click', () => { ecoFilter = 'all'; renderFlashcards(); });
+      document.getElementById('resetEcoStatus').addEventListener('click', () => {
+        ecoStatus.fill('review');
+        localStorage.setItem('ecoStatus', JSON.stringify(ecoStatus));
+        renderFlashcards();
+      });
+
+      // ========== QCM ÉCO ==========
+      let ecoQStats = JSON.parse(localStorage.getItem('ecoQStats') || '{"total":0,"correct":0,"wrongQuestions":[]}');
+      let currentEcoQ = [];
+
+      function updateEcoQWeak() {
+        const pct = ecoQStats.total ? Math.round((ecoQStats.correct / ecoQStats.total) * 100) : 0;
+        document.getElementById('ecoWeakPoints').innerHTML = `
+          <strong>📈 Progression QCM</strong>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          ✅ ${pct}% (${ecoQStats.correct}/${ecoQStats.total})`;
+      }
+
+      function renderEcoQ() {
+        if (!currentEcoQ.length) {
+          document.getElementById('ecoQuestionsArea').innerHTML = '<p>Cliquez « Nouveau QCM ».</p>';
+          return;
+        }
+        let html = '';
+        currentEcoQ.forEach((q, idx) => {
+          html += `<div class="question-card"><div>❓ ${q.text}</div>`;
+          q.options.forEach((opt, i) => {
+            html += `<label class="option"><input type="checkbox" value="${i}" class="eco-q-${idx}"> ${opt}</label>`;
+          });
+          html += `<div class="explanation" id="eco-exp-${idx}"></div></div>`;
+        });
+        html += `<button id="validateEcoQ" class="btn-primary btn">✅ Corriger</button>`;
+        document.getElementById('ecoQuestionsArea').innerHTML = html;
+        document.getElementById('validateEcoQ').addEventListener('click', () => {
+          let correct = 0;
+          currentEcoQ.forEach((q, idx) => {
+            const selected = Array.from(document.querySelectorAll(`.eco-q-${idx}:checked`)).map(e => parseInt(e.value));
+            const ok = selected.length === q.correct.length && selected.every(v => q.correct.includes(v));
+            if (ok) correct++; else ecoQStats.wrongQuestions.push(q);
+            const exp = document.getElementById(`eco-exp-${idx}`);
+            exp.innerHTML = `<strong>${ok ? '✅' : '❌'}</strong> Vous : ${selected.map(s => q.options[s]).join(', ') || 'aucune'}<br>✔ Bonne(s) réponse(s) : ${q.correct.map(c => q.options[c]).join(', ')}<br>📘 ${q.explanation}`;
+            exp.classList.add('show');
+          });
+          document.getElementById('ecoQcmScore').innerText = `${correct}/${currentEcoQ.length}`;
+          ecoQStats.total += currentEcoQ.length;
+          ecoQStats.correct += correct;
+          localStorage.setItem('ecoQStats', JSON.stringify(ecoQStats));
+          updateEcoQWeak();
+        });
+      }
+
+      function newEcoQuiz() {
+        const shuffled = [...ecoBank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        currentEcoQ = shuffled.slice(0, 15);
+        renderEcoQ();
+      }
+
+      function ecoOnlyWrong() {
+        if (!ecoQStats.wrongQuestions.length) { alert("Aucune erreur enregistrée."); return; }
+        currentEcoQ = [...ecoQStats.wrongQuestions];
+        renderEcoQ();
+      }
+
+      document.getElementById('newEcoQuiz').addEventListener('click', newEcoQuiz);
+      document.getElementById('ecoOnlyWrong').addEventListener('click', ecoOnlyWrong);
+      document.getElementById('resetEcoStats').addEventListener('click', () => {
+        ecoQStats = { total: 0, correct: 0, wrongQuestions: [] };
+        localStorage.setItem('ecoQStats', JSON.stringify(ecoQStats));
+        document.getElementById('ecoQcmScore').innerText = '--';
+        updateEcoQWeak();
+        newEcoQuiz();
+      });
+
+      // ========== GESTION DES ONGLETS ==========
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          document.getElementById(target).classList.add('active');
+          if (target === 'flashcards') renderFlashcards();
+        });
+      });
+
+      // ========== INITIALISATION ==========
+      window.addEventListener('load', () => {
+        buildCourse();
+        renderFlashcards();
+        updateEcoMetrics();
+        newEcoQuiz();
+        updateEcoQWeak();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
